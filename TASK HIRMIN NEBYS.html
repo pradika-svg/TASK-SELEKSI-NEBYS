@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEURON ABYSS</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+background:black;
+font-family:'Share Tech Mono', monospace;
+color:white;
+min-height:100vh;
+overflow-x:hidden;
+background:
+radial-gradient(circle at center, rgba(130,0,0,.45), transparent 60%),
+linear-gradient(to bottom,#040404,#120000);
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:40px 20px;
+}
+
+.hero{
+padding:60px 30px;
+border:1px solid rgba(255,0,0,.25);
+background:rgba(0,0,0,.75);
+border-radius:30px;
+text-align:center;
+box-shadow:0 0 60px rgba(255,0,0,.18);
+}
+
+.hero h1{
+font-size:clamp(3rem,8vw,6rem);
+color:#ff2a2a;
+font-family:'Cinzel', serif;
+text-shadow:0 0 25px red;
+}
+
+.hero p{
+margin-top:20px;
+line-height:2;
+color:#e4bcbc;
+}
+
+.buttons{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:16px;
+margin-top:40px;
+}
+
+button{
+padding:18px;
+background:#120000;
+border:1px solid rgba(255,0,0,.25);
+color:#ffd1d1;
+border-radius:18px;
+font-family:inherit;
+letter-spacing:2px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#600000;
+transform:translateY(-3px);
+box-shadow:0 0 25px rgba(255,0,0,.4);
+}
+
+.popup{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.75);
+display:none;
+justify-content:center;
+align-items:center;
+padding:20px;
+z-index:999;
+backdrop-filter:blur(8px);
+}
+
+.popup-box{
+width:min(900px,100%);
+max-height:90vh;
+overflow-y:auto;
+background:#080808;
+border:1px solid rgba(255,0,0,.25);
+border-radius:30px;
+box-shadow:0 0 60px rgba(255,0,0,.25);
+}
+
+.popup-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px;
+border-bottom:1px solid rgba(255,0,0,.2);
+position:sticky;
+top:0;
+background:#120000;
+}
+
+.popup-content{
+padding:30px;
+white-space:pre-wrap;
+line-height:2;
+color:#f5dede;
+}
+
+.close{
+background:#7a0000;
+padding:12px 18px;
+border-radius:12px;
+}
+
+.copy{
+background:#420000;
+margin-right:10px;
+}
+
+.footer{
+text-align:center;
+margin-top:40px;
+color:#7e4a4a;
+font-size:12px;
+letter-spacing:4px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="hero">
+<h1>ASSIGNMENT BRIEFING</h1>
+<p>
+“Dive deep. Think deeper.”<br><br>
+Welcome to the official task briefing system of NEURON ABYSS.
+Every division carries a different responsibility inside the abyss.
+Select your division and complete every assignment carefully.
+</p>
+</div>
+
+<div class="buttons">
+<button onclick="openPopup('GENERAL TASK')">GENERAL TASK</button><button onclick="openPopup('CONTROLLING')">CONTROLLING</button><button onclick="openPopup('SECRETARY')">SECRETARY</button><button onclick="openPopup('CORE')">CORE</button><button onclick="openPopup('CONTENT')">CONTENT</button><button onclick="openPopup('EDITING')">EDITING</button><button onclick="openPopup('MPPS')">MPPS</button><button onclick="openPopup('PFP')">PFP</button><button onclick="openPopup('SFS')">SFS</button>
+</div>
+
+<div class="footer">
+ONLY THOSE WHO SURVIVE THE PRESSURE WILL BECOME PART OF THE ABYSS
+</div>
+
+</div>
+
+<div class="popup" id="popup">
+<div class="popup-box">
+
+<div class="popup-top">
+<h2 id="popupTitle"></h2>
+
+<div>
+<button class="copy" onclick="copyTask()">COPY</button>
+<button class="close" onclick="closePopup()">CLOSE</button>
+</div>
+</div>
+
+<div class="popup-content" id="popupContent"></div>
+
+</div>
+</div>
+
+<script>
+const tasks = {
+"GENERAL TASK": `╭━━━〔 ✦ GENERAL TASK ✦ 〕━━━╮
+                   Admin Recruitment
+╰━━━━━━━━━━━━━━━━━━━━━━╯
+
+✦ 1 — Perkenalan Diri
+Perkenalkan diri kamu secara singkat dan jelas.
+
+⌗ Sertakan:
+• nama lengkap
+• divisi yang diminati
+• alasan ingin join
+
+━━━━━━━━━━━━━━━━━━
+
+✦ 2 — Kelebihan & Kekurangan
+Jelaskan kelebihan dan kekurangan yang kamu miliki dalam bekerja sama saat menjalankan tanggung jawab sebagai admin.
+
+━━━━━━━━━━━━━━━━━━
+
+✦ 3 — Visi & Misi
+Tuliskan visi dan misi kamu jika diterima menjadi bagian dari team admin.
+
+━━━━━━━━━━━━━━━━━━
+
+✦ 4 — Pengalaman
+Ceritakan pengalaman instansi / sq yang pernah kamu ikuti sebelumnya.
+
+⌗ Boleh sertakan:
+• posisi/divisi
+• tugas yang dijalankan
+• pengalaman paling berkesan`,
+"CONTROLLING": `╭━━━〔 ✦ TASK BRIEFING ✦ 〕━━━╮
+                 Controlling Division
+╰━━━━━━━━━━━━━━━━━━━━━━━╯
+
+• CONTROLLING DIVISION — TASK BRIEFING
+
+✦ TASK 1 — Monitoring Simulation
+Bayangkan dalam 1 minggu terdapat kondisi berikut:
+
+• 2 admin tidak aktif tanpa alasan jelas
+• 1 admin aktif tetapi tidak memberikan kontribusi operasional (bekerja)
+• admin lainnya berjalan normal
+
+⌗ Tugas:
+Buat langkah penanganan sebagai controlling, mulai dari:
+
+• monitoring
+• komunikasi
+• evaluasi
+• hingga pelaporan ke FOWN
+
+━━━━━━━━━━━━━━━━━━
+
+✦ TASK 2 — Format Evaluasi Admin
+Buat format evaluasi admin yang dapat digunakan mingguan/bulanan.
+
+Minimal berisi:
+• indikator penilaian
+• sistem rating
+• catatan evaluasi
+• kesimpulan akhir`,
+"SECRETARY": `╭━━━〔 ✦ TASK BRIEFING ✦ 〕━━━╮
+                 Secretary Division
+╰━━━━━━━━━━━━━━━━━━━━━━━╯
+
+SECRETARY DIVISION ⊹ TASK
+
+𖥔 TUGAS CANDIDATE ;;
+➫ Membuat 2 format administrasi bebas.
+➫ Mengirim reminder dengan bahasa formal dan jelas.
+➫ Membuat recap data / admin sederhana.
+
+━━━━━━━━━━━━━━━━━━
+
+⌕ KETENTUAN
+○ Dilarang meng-copy milik instansi lain.
+○ Hasil karya sendiri.
+○ Teliti dan tidak asal kirim.`,
+"CORE": `╭━━━〔 ✦ TASK BRIEFING ✦ 〕━━━╮
+                     Core Division
+╰━━━━━━━━━━━━━━━━━━━━━━━╯
+
+𝗧𝗔𝗦𝗞 𝗗𝗜𝗩𝗜𝗦𝗜 𝗖𝗢𝗥𝗘
+
+⊹ ˚ buat minimal 1 konsep event untuk squad beserta tujuan dan rangkaian kegiatannya.
+
+⊹ ˚ buat minimal 2 game kecil interaksi untuk meramaikan base/shitpost.
+
+⊹ ˚ squad sedang berada di masa kurang stabil, base mulai sepi, beberapa member menjadi tidak aktif, dan terjadi kesalahpahaman antar member yang membuat suasana kurang nyaman. di saat yang sama, event yang sedang dijalankan juga kurang ramai karena sebagian admin sedang sibuk dan komunikasi tim mulai berantakan. jika kamu berada di posisi core, apa yang akan kamu lakukan untuk mengatasi situasi tersebut? jelaskan langkah, cara komunikasi, serta solusi apa yang akan kamu berikan agar kondisi squad bisa kembali kondusif dan aktif.`,
+"CONTENT": `╭━━━〔 ✦ TASK BRIEFING ✦ 〕━━━╮
+                   Content Division
+╰━━━━━━━━━━━━━━━━━━━━━━━╯
+
+CONTENT DIVISION ⊹ TASK
+
+𖦹 TASK PERTAMA ;;
+⌗ Buatlah 1 konsep konten untuk instansi NEURON ABYSS dengan ketentuan berikut:
+
+◍ Tentukan tema content
+◍ Jelaskan tujuan content
+◍ Berikan narasi / storytelling yang akan digunakan dalam content
+
+━━━━━━━━━━━━━━━━━━
+
+RULES ※
+∘ Hasil karya original.
+∘ Tidak menjiplak konsep milik instansi lain secara penuh.
+∘ Kerjakan se-kreatif mungkin.`,
+"EDITING": `╭━━━〔 ✦ TASK BRIEFING ✦ 〕━━━╮
+                    Editing Division
+╰━━━━━━━━━━━━━━━━━━━━━━━╯
+
+EDITING DIVISION ꥟ TASK
+
+✹ TASK 1 ;;
+Buat poster bertema NEURON ABYSS
+
+❐ KETENTUAN ;
+≛ Ukuran bebas
+≛ Wajib ada :
+nama sq : NEURON ABYSS
+slogan sq : dive deep, think deeper.
+
+≛ Menggunakan font bebas
+≛ Warnanya hitam dan merah
+
+Catatan :
+boleh memakai tambahan warna lain supaya desain tidak monoton hitam dan merah, asalkan tetap cocok dan enak dilihat.
+
+≛ Harus rapih dan tidak berantakan.
+≛ Menggunakan element tengkorak, bayangan hitam, crow.
+
+Catatan :
+diperbolehkan menambahkan element lain di luar element utama agar design tidak terlihat monoton, selama tetap sesuai dengan tema dan konsep NEURON ABYSS.`,
+"MPPS": `╭━━━〔 ✦ TASK BRIEFING ✦ 〕━━━╮
+                    MPPS Division
+╰━━━━━━━━━━━━━━━━━━━━━━━╯
+
+TASK SELEKSI DIVISI MPPS
+
+✦ TASK 1 — Partner Engagement Strategy
+
+Buat strategi sederhana untuk meningkatkan engagement dan hubungan baik dengan partner/instansi yang sudah bekerja sama dengan NEURON ABYSS.
+
+Contoh:
+• kegiatan/collab antar instansi
+• atau cara menjaga partnership tetap aktif dan nyaman
+
+━━━━━━━━━━━━━━━━━━
+
+✦ TASK 2 — Format Partnership
+
+Buatlah:
+• format ajakan partnership
+• format permintaan pengisian wish
+
+Gunakan bahasa yang sopan, jelas, dan mudah dipahami.`,
+"PFP": `╭━━━〔 ✦ TASK BRIEFING ✦ 〕━━━╮
+                       PFP Division
+╰━━━━━━━━━━━━━━━━━━━━━━━╯
+
+✦ TASK 1 — PFP Format
+Buat format yang akan digunakan untuk melakukan PFP kepada squad lain.
+
+━━━━━━━━━━━━━━━━━━
+
+✦ TASK 2 — Work System
+Jabarkan bagaimana cara kerja PFP secara detail dan terstruktur.
+
+⌗ Sertakan:
+• langkah awal mencari squad
+• cara menghubungi squad
+• sistem penyebaran poster
+• evaluasi hasil PFP
+
+━━━━━━━━━━━━━━━━━━
+
+✦ TASK 3 — Squad Searching
+Cari dan kumpulkan 5 squad yang dapat diajak melakukan PFP.`,
+"SFS": `╭━━━〔 ✦ TASK BRIEFING ✦ 〕━━━╮
+                       SFS Division
+╰━━━━━━━━━━━━━━━━━━━━━━━╯
+
+TASK SFS
+
+• Lakukan sfs ke channel @OFCNEURONABYSS sebanyak 50s, lalu list dan taruh bukti nya di channel pribadi khusus task kamu.`
+};
+
+function openPopup(key){
+document.getElementById('popup').style.display='flex';
+document.getElementById('popupTitle').innerText=key;
+document.getElementById('popupContent').innerText=tasks[key];
+}
+
+function closePopup(){
+document.getElementById('popup').style.display='none';
+}
+
+function copyTask(){
+navigator.clipboard.writeText(document.getElementById('popupContent').innerText);
+}
+</script>
+
+</body>
+</html>
